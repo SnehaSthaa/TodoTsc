@@ -1,0 +1,32 @@
+import type { Todo } from "../type/todo";
+import TodoItem from "./TodoItem";
+interface TodoListProps {
+  todos: Todo[];
+  onCompletedChange: (id: number, completed: boolean) => void;
+  onDelete: (id: number) => void;
+}
+
+export default function TodoList({
+  todos,
+  onCompletedChange,
+  onDelete,
+}: TodoListProps) {
+  const todoSorted = todos.sort((a, b) => {
+    if (a.completed === b.completed) {
+      return b.id - a.id;
+    }
+    return a.completed ? 1 : -1;
+  });
+  return (
+    <div className="space-y-2">
+      {todoSorted.map((todo) => (
+        <TodoItem
+          onDelete={onDelete}
+          key={todo.id}
+          todo={todo}
+          onCompletedChange={onCompletedChange}
+        />
+      ))}
+    </div>
+  );
+}
